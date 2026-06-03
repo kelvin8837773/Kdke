@@ -1,0 +1,57 @@
+# BOTS PARA SEGUIR O PERFIL 7caic_ano_c
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+import time
+import random
+
+# ⚠️ COLOQUE AQUI OS DADOS DAS 4 CONTAS DOS BOTS ⚠️
+contas_bots = [
+    {"usuario": "usuario_bot1", "senha": "senha_bot1"}, # Bot 1
+    {"usuario": "usuario_bot2", "senha": "senha_bot2"}, # Bot 2
+    {"usuario": "usuario_bot3", "senha": "senha_bot3"}, # Bot 3
+    {"usuario": "usuario_bot4", "senha": "senha_bot4"}  # Bot 4
+]
+
+# PERFIL QUE VAI SER SEGUIDO
+perfil_alvo = "7caic_ano_c"
+
+def seguir_perfil(usuario_bot, senha_bot):
+    # Abrindo o navegador
+    nav = webdriver.Chrome()
+    nav.get("https://www.instagram.com/")
+    time.sleep(random.randint(3,6))
+
+    # Fazendo login
+    campo_usuario = nav.find_element(By.NAME, "username")
+    campo_senha = nav.find_element(By.NAME, "password")
+    
+    campo_usuario.send_keys(usuario_bot)
+    campo_senha.send_keys(senha_bot)
+    campo_senha.send_keys(Keys.ENTER)
+    time.sleep(random.randint(5,8))
+
+    # Acessando o perfil alvo
+    nav.get(f"https://www.instagram.com/{perfil_alvo}/")
+    time.sleep(random.randint(4,7))
+
+    # Clicando no botão Seguir
+    try:
+        botao_seguir = nav.find_element(By.XPATH, "//button/div[contains(text(), 'Seguir')]")
+        botao_seguir.click()
+        print(f"✅ Bot {usuario_bot} seguiu @{perfil_alvo} com sucesso!")
+    except:
+        print(f"⚠️ Bot {usuario_bot} JÁ SEGUE ou não encontrou o botão de seguir.")
+
+    time.sleep(2)
+    nav.quit()
+
+# EXECUTAR TODOS OS 4 BOTS
+for conta in contas_bots:
+    seguir_perfil(conta["usuario"], conta["senha"])
+    # Espera entre um bot e outro para não bloquear
+    tempo_espera = random.randint(10, 20)
+    print(f"⌛ Esperando {tempo_espera}s para o próximo bot...")
+    time.sleep(tempo_espera)
+
+print("🚀 Todos os 4 bots foram executados!
